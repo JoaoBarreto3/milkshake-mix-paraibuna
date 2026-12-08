@@ -131,19 +131,8 @@ html { scrollbar-color: var(--magenta) var(--creme-2); }
 /* a foto só aparece se o 3D falhar ou demorar demais */
 .hero-stage.no-3d .hero-fallback { opacity: 1; }
 .hero-stage.is-3d .hero-fallback { opacity: 0; }
-.hero-stage.no-3d .drag-hint, .hero-stage:not(.is-3d) .straw-note { opacity: 0; }
-.straw-note { transition: opacity .6s .9s; }
+.hero-stage.no-3d .drag-hint { opacity: 0; }
 
-.straw-note {
-  position: absolute; right: 3%; top: 22%; z-index: 2;
-  display: grid; gap: .1rem;
-  padding: .6rem .9rem; border-radius: var(--radius);
-  background: var(--amarelo); color: var(--roxo-escuro);
-  font: 600 .85rem/1.15 var(--body);
-  box-shadow: 0 14px 30px -12px rgba(30, 0, 25, .6);
-  transform: rotate(5deg);
-}
-.straw-note strong { font: 800 1.1rem/1 var(--display); }
 .drag-hint {
   position: absolute; left: 50%; bottom: -1.2rem; transform: translateX(-50%);
   font-size: .85rem; font-weight: 700; color: rgba(255, 255, 255, .7);
@@ -157,8 +146,6 @@ html { scrollbar-color: var(--magenta) var(--creme-2); }
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; min-height: 0; text-align: left; padding-bottom: 5.5rem; }
   .hero-stage { height: min(62vh, 520px); min-height: 380px; order: -1; margin: -1rem 0 0; }
-  .straw-note { top: 3%; right: auto; left: 0; transform: rotate(-4deg); font-size: .78rem; }
-  .straw-note strong { font-size: .95rem; }
   .drag-hint { bottom: -.6rem; }
 }
 
