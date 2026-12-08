@@ -5,7 +5,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { ParametricGeometry } from 'three/addons/geometries/ParametricGeometry.js';
 
 const stage = document.querySelector('[data-hero-stage]');
-if (stage) init(stage).catch((err) => console.warn('[hero3d] sem 3D, mantendo a foto:', err));
+if (stage) init(stage).catch((err) => { stage.classList.add('no-3d'); console.warn('[hero3d] sem 3D, mostrando a foto:', err); });
 
 async function init(stage) {
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -42,7 +42,7 @@ async function init(stage) {
   // fontes da página precisam estar prontas para o rótulo do copo
   await Promise.race([
     document.fonts.load('800 160px "Baloo 2"'),
-    new Promise((r) => setTimeout(r, 1500)),
+    new Promise((r) => setTimeout(r, 600)),
   ]);
 
   // ---------- medidas ----------

@@ -126,9 +126,13 @@ html { scrollbar-color: var(--magenta) var(--creme-2); }
 .hero-fallback {
   position: absolute; inset: 0; margin: auto; height: 88%; width: auto; object-fit: contain;
   filter: drop-shadow(0 30px 40px rgba(30, 0, 25, .5));
-  transition: opacity .6s var(--ease);
+  opacity: 0; transition: opacity .6s var(--ease);
 }
+/* a foto só aparece se o 3D falhar ou demorar demais */
+.hero-stage.no-3d .hero-fallback { opacity: 1; }
 .hero-stage.is-3d .hero-fallback { opacity: 0; }
+.hero-stage.no-3d .drag-hint, .hero-stage:not(.is-3d) .straw-note { opacity: 0; }
+.straw-note { transition: opacity .6s .9s; }
 
 .straw-note {
   position: absolute; right: 3%; top: 22%; z-index: 2;

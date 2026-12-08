@@ -22,3 +22,10 @@
   }, { rootMargin: '-35% 0px -55% 0px' });
   sections.forEach((s) => io.observe(s));
 })();
+
+// Se o 3D não aparecer em 7 s (sem WebGL, CDN fora do ar), mostra a foto do milkshake.
+(() => {
+  const stage = document.querySelector('[data-hero-stage]');
+  if (!stage) return;
+  setTimeout(() => { if (!stage.classList.contains('is-3d')) stage.classList.add('no-3d'); }, 7000);
+})();
