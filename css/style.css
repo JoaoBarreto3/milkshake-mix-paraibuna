@@ -91,7 +91,14 @@ html { scrollbar-color: var(--magenta) var(--creme-2); }
 .topnav { display: flex; gap: 1.6rem; margin-left: auto; font-weight: 700; }
 .topnav a { text-decoration: none; opacity: .85; }
 .topnav a:hover { opacity: 1; text-decoration: underline; text-decoration-color: var(--amarelo); text-decoration-thickness: 3px; }
-@media (max-width: 720px) { .topnav { display: none; } .topbar .btn { margin-left: auto; } .brand span { display: none; } }
+@media (max-width: 720px) {
+  .topbar { gap: .9rem; }
+  .brand span { display: none; }
+  .brand img { width: 44px; }
+  .topnav { gap: 1.1rem; font-size: .95rem; }
+  .topbar .btn-sm { padding: .55rem; }
+  .topbar .btn-label { display: none; }
+}
 
 /* ---------- hero ---------- */
 .hero {
